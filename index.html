@@ -68,6 +68,21 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 
 .social-links{display:flex;align-items:center;gap:8px;flex:0 0 auto}.social-links a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border:1px solid #555;border-radius:4px;color:#f7f7f7;font-size:.78rem;font-weight:900;letter-spacing:.3px;transition:.2s}.social-links a svg{display:block;width:19px;height:19px}.social-links a:hover,.social-links a:focus-visible{border-color:var(--red);background:var(--red);color:#fff;outline:2px solid #fff;outline-offset:2px}@media(max-width:760px){.social-links{gap:4px}.social-links a{min-width:30px;height:32px;padding:0 7px;font-size:.7rem}}@media(max-width:380px){.social-links a{min-width:27px;padding:0 5px;font-size:.66rem}}
+
+/* Separación visual entre la identidad de marca y el menú principal */
+@media (min-width:1025px){
+  .nav>.brand{margin-right:30px}
+  .nav>.links{margin-left:12px}
+}
+@media (min-width:761px) and (max-width:1024px){
+  .nav>.brand{margin-right:14px}
+  .nav>.links{margin-left:6px}
+}
+@media (max-width:760px){
+  .nav>.brand{margin-right:0}
+  .nav>.links{margin-left:0}
+}
+
 </style>
 </head>
 <body>
