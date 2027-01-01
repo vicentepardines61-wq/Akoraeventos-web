@@ -380,6 +380,13 @@ a,button{-webkit-tap-highlight-color:transparent}
 .availability-info p{color:#c9c9c9}
 .availability-cta{margin-top:12px;width:100%;text-align:center}
 .availability-note{font-size:.78rem!important;line-height:1.5;margin:18px 0 0}
+.availability-form{width:100%;display:grid;gap:12px;margin-top:14px}
+.availability-form label{display:grid;gap:6px;color:#f1dfe0;font-size:.86rem;font-weight:700}
+.availability-form input,.availability-form select,.availability-form textarea{width:100%;box-sizing:border-box;border:1px solid #633238;border-radius:8px;background:#171314;color:#fff;padding:13px;font:inherit;min-height:46px}
+.availability-form input:focus,.availability-form select:focus,.availability-form textarea:focus{outline:2px solid #ff5961;outline-offset:2px}
+.availability-form textarea{min-height:84px;resize:vertical}
+.availability-form .availability-cta{margin-top:4px;border:0;cursor:pointer}
+.availability-form .form-hint{font-size:.76rem;margin:0;color:#bdb5b5}
 @media(max-width:760px){.availability-layout{grid-template-columns:1fr;gap:14px}.availability-calendar,.availability-info{padding:18px}.calendar-weekdays,.calendar-days{gap:5px}.calendar-days button,.calendar-empty{min-height:48px}.availability-calendar-head h3{font-size:1.05rem}.calendar-legend{font-size:.7rem}}
 @media(prefers-reduced-motion:reduce){.calendar-days button{transition:none}}
 
@@ -419,7 +426,30 @@ a,button{-webkit-tap-highlight-color:transparent}
         <span class="availability-kicker">TU FECHA, TU EVENTO</span>
         <h3 id="akora-selected-title">¿Qué día tienes pensado?</h3>
         <p id="akora-selected-copy">Selecciona una fecha en el calendario y pregúntanos por su disponibilidad. Te confirmaremos personalmente si podemos atenderte.</p>
-        <a class="btn availability-cta" id="akora-whatsapp" href="https://wa.me/34691705773?text=Hola%20AKORA%20EVENTOS%2C%20quiero%20consultar%20una%20fecha." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        <form class="availability-form" id="akora-availability-form">
+          <label>Fecha que quieres consultar
+            <input id="akora-form-date" name="fecha" type="text" placeholder="Selecciona primero un día en el calendario" readonly required>
+          </label>
+          <label>Tu nombre
+            <input name="nombre" type="text" autocomplete="name" placeholder="¿Cómo te llamas?" required>
+          </label>
+          <label>Teléfono de contacto
+            <input name="telefono" type="tel" autocomplete="tel" placeholder="Tu teléfono" required>
+          </label>
+          <label>¿Qué tipo de evento estás organizando?
+            <select name="tipo" required>
+              <option value="">Selecciona el tipo de evento</option>
+              <option>Boda</option><option>Comunión o bautizo</option><option>Cumpleaños</option>
+              <option>Fiesta privada</option><option>Evento de empresa</option><option>Hogueras</option>
+              <option>Moros y Cristianos</option><option>Tardeo o fiesta popular</option><option>Otro evento</option>
+            </select>
+          </label>
+          <label>Cuéntanos un poco más (opcional)
+            <textarea name="detalles" placeholder="Lugar, horario, servicios que necesitas..."></textarea>
+          </label>
+          <button class="btn availability-cta" type="submit">Enviar consulta por WhatsApp</button>
+          <p class="form-hint">Se abrirá WhatsApp con tus datos preparados. Revisa el mensaje y pulsa enviar para hacérnoslo llegar.</p>
+        </form>
         <p class="availability-note">Trabajamos con un máximo de 3 eventos por día, de cualquier tipo. La disponibilidad se confirma directamente con AKORA EVENTOS.</p>
       </aside>
     </div>
