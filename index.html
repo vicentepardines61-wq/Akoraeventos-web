@@ -483,7 +483,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   let view=new Date(now.getFullYear(),now.getMonth(),1);
   let selected=null;
   // Reservas de ejemplo facilitadas por AKORA: una boda en cada fecha.
-  const bookings={'2027-01-09':'BODA','2027-02-20':'BODA'};
+  const bookings={'2027-01-09':'BODA','2027-01-30':'PRESENTACIÓN HOGUERA CONDOMINA','2027-02-20':'BODA'};
   function dateKey(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
   function makeDateText(y,m,d){return String(d).padStart(2,'0')+'/'+String(m+1).padStart(2,'0')+'/'+y}
   function selectDate(y,m,d,button){
@@ -493,7 +493,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     const dateText=makeDateText(y,m,d);
     const booked=bookings[dateKey(y,m,d)];
     title.textContent='Fecha seleccionada: '+dateText;
-    copy.textContent=booked?'Tenemos una boda registrada ese día. Quedan hasta 2 plazas para otros eventos. Escríbenos y confirmaremos la disponibilidad.':'Cuéntanos qué tipo de celebración estás organizando y comprobaremos personalmente si queda alguno de nuestros 3 servicios disponibles ese día.';
+    copy.textContent=booked?'Tenemos registrado este evento: '+booked+'. Quedan hasta 2 plazas para otros eventos. Escríbenos y confirmaremos la disponibilidad.':'Cuéntanos qué tipo de celebración estás organizando y comprobaremos personalmente si queda alguno de nuestros 3 servicios disponibles ese día.';
     formDate.value=dateText;
   }
   function render(){
@@ -508,7 +508,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',booked?' '+d+' de '+monthNames[view.getMonth()]+' de '+view.getFullYear()+': '+booked+', quedan 2 plazas':'Consultar '+d+' de '+monthNames[view.getMonth()]+' de '+view.getFullYear());b.setAttribute('aria-pressed',selected&&selected.y===view.getFullYear()&&selected.m===view.getMonth()&&selected.d===d?'true':'false');
       if(booked)b.classList.add('calendar-booked');
       const strong=document.createElement('strong');strong.textContent=d;
-      const small=document.createElement('small');small.textContent=booked?'BODA':'CONSULTAR';
+      const small=document.createElement('small');small.textContent=booked?(booked==='BODA'?'BODA':'HOGUERA'):'CONSULTAR';
       b.append(strong,small);
       b.addEventListener('click',()=>selectDate(view.getFullYear(),view.getMonth(),d,b));
       daysNode.appendChild(b);
