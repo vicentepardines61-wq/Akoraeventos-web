@@ -383,6 +383,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(max-width:760px){.availability-layout{grid-template-columns:1fr;gap:14px}.availability-calendar,.availability-info{padding:18px}.calendar-weekdays,.calendar-days{gap:5px}.calendar-days button,.calendar-empty{min-height:48px}.availability-calendar-head h3{font-size:1.05rem}.calendar-legend{font-size:.7rem}}
 @media(prefers-reduced-motion:reduce){.calendar-days button{transition:none}}
 
+
+.calendar-days button.calendar-booked{border-color:#ff8b45;background:linear-gradient(145deg,#4a2415,#241313);box-shadow:inset 0 0 0 1px #ff8b4533,0 0 10px #ff8b4522}
+.calendar-days button.calendar-booked small{color:#ffb477;font-weight:900;letter-spacing:.3px}
+.calendar-days button.calendar-booked[aria-pressed="true"]{background:#8c351c;border-color:#ffc18c}
 </style>
 </head>
 <body>
@@ -455,14 +459,18 @@ a,button{-webkit-tap-highlight-color:transparent}
   const now=new Date();
   let view=new Date(now.getFullYear(),now.getMonth(),1);
   let selected=null;
+  // Reservas de ejemplo facilitadas por AKORA: una boda en cada fecha.
+  const bookings={'2027-01-09':'BODA','2027-02-20':'BODA'};
+  function dateKey(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
   function makeDateText(y,m,d){return String(d).padStart(2,'0')+'/'+String(m+1).padStart(2,'0')+'/'+y}
   function selectDate(y,m,d,button){
     selected={y,m,d};
     daysNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
     if(button)button.setAttribute('aria-pressed','true');
     const dateText=makeDateText(y,m,d);
+    const booked=bookings[dateKey(y,m,d)];
     title.textContent='Fecha seleccionada: '+dateText;
-    copy.textContent='Perfecto. Cuéntanos qué tipo de celebración estás organizando y comprobaremos personalmente si queda alguno de nuestros 3 servicios disponibles ese día.';
+    copy.textContent=booked?'Tenemos una boda registrada ese día. Quedan hasta 2 plazas para otros eventos. Escríbenos y confirmaremos la disponibilidad.':'Cuéntanos qué tipo de celebración estás organizando y comprobaremos personalmente si queda alguno de nuestros 3 servicios disponibles ese día.';
     whatsapp.href='https://wa.me/34691705773?text='+encodeURIComponent('Hola AKORA EVENTOS, quiero consultar disponibilidad para el '+dateText+'. El tipo de evento es: ');
   }
   function render(){
@@ -472,9 +480,12 @@ a,button{-webkit-tap-highlight-color:transparent}
     const total=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
     for(let i=0;i<first;i++){const blank=document.createElement('span');blank.className='calendar-empty';blank.setAttribute('aria-hidden','true');daysNode.appendChild(blank)}
     for(let d=1;d<=total;d++){
-      const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Consultar '+d+' de '+monthNames[view.getMonth()]+' de '+view.getFullYear());b.setAttribute('aria-pressed',selected&&selected.y===view.getFullYear()&&selected.m===view.getMonth()&&selected.d===d?'true':'false');
+      const key=dateKey(view.getFullYear(),view.getMonth(),d);
+      const booked=bookings[key];
+      const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',booked?' '+d+' de '+monthNames[view.getMonth()]+' de '+view.getFullYear()+': '+booked+', quedan 2 plazas':'Consultar '+d+' de '+monthNames[view.getMonth()]+' de '+view.getFullYear());b.setAttribute('aria-pressed',selected&&selected.y===view.getFullYear()&&selected.m===view.getMonth()&&selected.d===d?'true':'false');
+      if(booked)b.classList.add('calendar-booked');
       const strong=document.createElement('strong');strong.textContent=d;
-      const small=document.createElement('small');small.textContent='CONSULTAR';
+      const small=document.createElement('small');small.textContent=booked?'BODA':'CONSULTAR';
       b.append(strong,small);
       b.addEventListener('click',()=>selectDate(view.getFullYear(),view.getMonth(),d,b));
       daysNode.appendChild(b);
