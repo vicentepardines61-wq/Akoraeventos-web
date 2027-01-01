@@ -483,8 +483,9 @@ a,button{-webkit-tap-highlight-color:transparent}
   const next=document.getElementById('akora-next');
   const title=document.getElementById('akora-selected-title');
   const copy=document.getElementById('akora-selected-copy');
-  const whatsapp=document.getElementById('akora-whatsapp');
-  if(!daysNode||!monthNode||!prev||!next||!title||!copy||!whatsapp)return;
+  const form=document.getElementById('akora-availability-form');
+  const formDate=document.getElementById('akora-form-date');
+  if(!daysNode||!monthNode||!prev||!next||!title||!copy||!form||!formDate)return;
   const monthNames=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const now=new Date();
   let view=new Date(now.getFullYear(),now.getMonth(),1);
@@ -501,7 +502,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     const booked=bookings[dateKey(y,m,d)];
     title.textContent='Fecha seleccionada: '+dateText;
     copy.textContent=booked?'Tenemos una boda registrada ese día. Quedan hasta 2 plazas para otros eventos. Escríbenos y confirmaremos la disponibilidad.':'Cuéntanos qué tipo de celebración estás organizando y comprobaremos personalmente si queda alguno de nuestros 3 servicios disponibles ese día.';
-    whatsapp.href='https://wa.me/34691705773?text='+encodeURIComponent('Hola AKORA EVENTOS, quiero consultar disponibilidad para el '+dateText+'. El tipo de evento es: ');
+    formDate.value=dateText;
   }
   function render(){
     monthNode.textContent=monthNames[view.getMonth()]+' '+view.getFullYear();
@@ -523,6 +524,21 @@ a,button{-webkit-tap-highlight-color:transparent}
     prev.disabled=view.getFullYear()===now.getFullYear()&&view.getMonth()===now.getMonth();
     prev.style.opacity=prev.disabled?'.35':'1';
   }
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!formDate.value){formDate.setCustomValidity('Selecciona primero una fecha en el calendario.');formDate.reportValidity();return}
+    formDate.setCustomValidity('');
+    const data=new FormData(form);
+    const message=[
+      'Hola AKORA EVENTOS, quiero consultar disponibilidad.',
+      'Fecha: '+data.get('fecha'),
+      'Nombre: '+data.get('nombre'),
+      'Teléfono: '+data.get('telefono'),
+      'Tipo de evento: '+data.get('tipo'),
+      data.get('detalles')?'Detalles: '+data.get('detalles'):''
+    ].filter(Boolean).join('\n');
+    window.open('https://wa.me/34691705773?text='+encodeURIComponent(message),'_blank','noopener');
+  });
   prev.addEventListener('click',()=>{if(!prev.disabled){view=new Date(view.getFullYear(),view.getMonth()-1,1);render()}});
   next.addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()});
   render();
