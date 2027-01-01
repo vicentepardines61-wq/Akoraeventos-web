@@ -436,16 +436,8 @@ a,button{-webkit-tap-highlight-color:transparent}
           <label>Teléfono de contacto
             <input name="telefono" type="tel" autocomplete="tel" placeholder="Tu teléfono" required>
           </label>
-          <label>¿Qué tipo de evento estás organizando?
-            <select name="tipo" required>
-              <option value="">Selecciona el tipo de evento</option>
-              <option>Boda</option><option>Comunión o bautizo</option><option>Cumpleaños</option>
-              <option>Fiesta privada</option><option>Evento de empresa</option><option>Hogueras</option>
-              <option>Moros y Cristianos</option><option>Tardeo o fiesta popular</option><option>Otro evento</option>
-            </select>
-          </label>
-          <label>Cuéntanos un poco más (opcional)
-            <textarea name="detalles" placeholder="Lugar, horario, servicios que necesitas..."></textarea>
+          <label>Tipo de evento
+            <input name="tipo" type="text" placeholder="Ej.: boda, comunión, bautizo, cumpleaños..." required>
           </label>
           <button class="btn availability-cta" type="submit">Enviar consulta por WhatsApp</button>
           <p class="form-hint">Se abrirá WhatsApp con tus datos preparados. Revisa el mensaje y pulsa enviar para hacérnoslo llegar.</p>
@@ -535,8 +527,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       'Nombre: '+data.get('nombre'),
       'Teléfono: '+data.get('telefono'),
       'Tipo de evento: '+data.get('tipo'),
-      data.get('detalles')?'Detalles: '+data.get('detalles'):''
-    ].filter(Boolean).join('\n');
+    ].join('\n');
     window.open('https://wa.me/34691705773?text='+encodeURIComponent(message),'_blank','noopener');
   });
   prev.addEventListener('click',()=>{if(!prev.disabled){view=new Date(view.getFullYear(),view.getMonth()-1,1);render()}});
