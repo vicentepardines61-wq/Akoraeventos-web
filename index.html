@@ -88,6 +88,46 @@ a,button{-webkit-tap-highlight-color:transparent}
 .video-cover{width:100%;height:auto;max-height:68vh;min-height:0;background:#000;overflow:hidden;border-bottom:2px solid var(--red);display:flex;align-items:center;justify-content:center}
 .video-cover video{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;object-position:center;background:#000}
 @media(max-width:760px){.video-cover{height:auto;max-height:52vh;min-height:0}.video-cover video{height:auto;max-height:52vh;object-fit:contain}}
+
+/* Tarjetas independientes con profundidad 3D */
+.grid,.price-grid,.contact{perspective:1200px;perspective-origin:center top}
+.service,.price,.contact-card{
+  position:relative;
+  isolation:isolate;
+  border:1px solid #3a3030;
+  border-radius:12px;
+  background:linear-gradient(145deg,#1d1b1b 0%,#121212 58%,#0d0d0d 100%);
+  box-shadow:0 12px 26px rgba(0,0,0,.48),0 3px 0 #080808,inset 0 1px 0 rgba(255,255,255,.07);
+  transform:translateZ(0);
+  transform-style:preserve-3d;
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease;
+}
+.service::after,.price::after,.contact-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(135deg,rgba(237,28,36,.12),transparent 38%);
+  opacity:.65;
+  z-index:-1;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .service:hover,.price:hover,.contact-card:hover{
+    transform:translateY(-8px) rotateX(2deg) scale(1.012);
+    border-color:var(--red);
+    background:linear-gradient(145deg,#241718 0%,#151313 60%,#0d0d0d 100%);
+    box-shadow:0 22px 38px rgba(0,0,0,.62),0 5px 0 #080808,0 0 18px rgba(237,28,36,.14),inset 0 1px 0 rgba(255,255,255,.1);
+  }
+}
+.service-link:hover,.service-link:focus-visible{transform:translateY(-8px) rotateX(2deg) scale(1.012)}
+@media(max-width:760px){
+  .service,.price,.contact-card{border-radius:10px;box-shadow:0 8px 18px rgba(0,0,0,.42),0 3px 0 #080808,inset 0 1px 0 rgba(255,255,255,.06)}
+}
+@media(prefers-reduced-motion:reduce){
+  .service,.price,.contact-card{transition:none}
+}
+
 </style>
 </head>
 <body>
