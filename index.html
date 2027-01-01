@@ -128,6 +128,54 @@ a,button{-webkit-tap-highlight-color:transparent}
   .service,.price,.contact-card{transition:none}
 }
 
+
+/* Acabado neón AKORA: rojo eléctrico, profundidad y brillo controlado */
+.service,.price,.contact-card{
+  border:1px solid rgba(237,28,36,.48);
+  background:
+    linear-gradient(145deg,rgba(42,13,16,.96) 0%,rgba(19,15,16,.98) 48%,#0b0b0b 100%);
+  box-shadow:
+    0 14px 28px rgba(0,0,0,.58),
+    0 0 0 1px rgba(237,28,36,.10),
+    0 0 14px rgba(237,28,36,.12),
+    inset 0 1px 0 rgba(255,110,110,.12);
+}
+.service::after,.price::after,.contact-card::after{
+  background:
+    linear-gradient(135deg,rgba(255,35,45,.22),transparent 42%),
+    radial-gradient(ellipse at 10% 0%,rgba(237,28,36,.12),transparent 58%);
+  opacity:.9;
+}
+.service .num,.price strong,.section h2 span,.eyebrow{
+  text-shadow:0 0 7px rgba(237,28,36,.45),0 0 18px rgba(237,28,36,.22);
+}
+.service h3,.price h3,.contact-card h3{
+  text-shadow:0 0 10px rgba(255,255,255,.08);
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .service:hover,.price:hover,.contact-card:hover{
+    border-color:#ff3038;
+    box-shadow:
+      0 22px 40px rgba(0,0,0,.68),
+      0 0 0 1px rgba(255,48,56,.28),
+      0 0 12px rgba(255,35,45,.45),
+      0 0 30px rgba(237,28,36,.25),
+      inset 0 1px 0 rgba(255,120,120,.2);
+  }
+}
+.service-media-link{
+  box-shadow:0 0 10px rgba(237,28,36,.22),inset 0 1px 0 rgba(255,255,255,.12);
+  text-shadow:0 0 8px rgba(255,255,255,.25);
+}
+.service-media-link:hover,.service-media-link:focus-visible{
+  box-shadow:0 0 12px rgba(255,35,45,.65),0 0 24px rgba(237,28,36,.35);
+}
+@media(max-width:760px){
+  .service,.price,.contact-card{
+    box-shadow:0 9px 20px rgba(0,0,0,.5),0 0 12px rgba(237,28,36,.13),inset 0 1px 0 rgba(255,110,110,.1);
+  }
+}
+
 </style>
 </head>
 <body>
