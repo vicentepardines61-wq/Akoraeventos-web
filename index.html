@@ -353,6 +353,36 @@ a,button{-webkit-tap-highlight-color:transparent}
   .service h3,.price h3,.contact-card h3{font-size:1.2rem}
 }
 
+
+/* Calendario de consulta de fechas AKORA */
+.availability-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:22px;align-items:stretch}
+.availability-calendar,.availability-info{border:1.5px solid #ff303a;border-radius:14px;background:linear-gradient(145deg,#261013,#121010 65%,#0b0b0b);box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 22px rgba(237,28,36,.18);padding:24px}
+.availability-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.availability-calendar-head h3{margin:0;text-align:center;font-size:1.3rem;text-transform:uppercase;letter-spacing:.5px}
+.calendar-nav{width:42px;height:42px;border:1px solid #ff303a;border-radius:8px;background:#1a0d0f;color:#fff;font-size:1.8rem;line-height:1;cursor:pointer}
+.calendar-nav:hover,.calendar-nav:focus-visible{background:var(--red);outline:2px solid #fff;outline-offset:2px}
+.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.calendar-weekdays{margin-bottom:8px;text-align:center;color:#ff737b;font-weight:900;font-size:.82rem}
+.calendar-days button,.calendar-empty{min-width:0;min-height:56px;border-radius:8px}
+.calendar-days button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #563035;background:#171314;color:#fff;font:inherit;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.calendar-days button:hover,.calendar-days button:focus-visible{background:#45171b;border-color:#ff5961;transform:translateY(-2px);outline:2px solid #ff5961;outline-offset:1px}
+.calendar-days button[aria-pressed="true"]{background:#ed1c24;border-color:#ff7a80;box-shadow:0 0 15px #ed1c2466}
+.calendar-days button strong{font-size:1rem;line-height:1.1}
+.calendar-days button small{font-size:.58rem;color:#ffb7bb;line-height:1}
+.calendar-days button[aria-pressed="true"] small{color:#fff}
+.calendar-legend{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;color:#c7c7c7;font-size:.78rem}
+.calendar-legend span:first-child{display:flex;align-items:center;gap:7px}
+.calendar-legend i{width:10px;height:10px;border-radius:50%;background:#ed1c24;box-shadow:0 0 8px #ed1c24}
+.calendar-limit{color:#ff858b;font-weight:800}
+.availability-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.availability-kicker{color:#ff555e;font-size:.75rem;font-weight:900;letter-spacing:2px}
+.availability-info h3{font-size:clamp(1.45rem,3vw,2rem);line-height:1.1;margin:12px 0}
+.availability-info p{color:#c9c9c9}
+.availability-cta{margin-top:12px;width:100%;text-align:center}
+.availability-note{font-size:.78rem!important;line-height:1.5;margin:18px 0 0}
+@media(max-width:760px){.availability-layout{grid-template-columns:1fr;gap:14px}.availability-calendar,.availability-info{padding:18px}.calendar-weekdays,.calendar-days{gap:5px}.calendar-days button,.calendar-empty{min-height:48px}.availability-calendar-head h3{font-size:1.05rem}.calendar-legend{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){.calendar-days button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -360,6 +390,37 @@ a,button{-webkit-tap-highlight-color:transparent}
 <section class="video-cover" aria-label="Vídeo de presentación de AKORA EVENTOS"><video autoplay controls loop playsinline webkit-playsinline preload="metadata" aria-label="Vídeo de portada AKORA EVENTOS"><source src="/1511635a-b594-4e14-95e0-8e0e6c0c0392.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video></section>
 <main>
 <section class="hero" id="inicio"><div class="wrap hero-inner"><div class="eyebrow">Alicante y provincia</div><h1>CREAMOS<br><span>MOMENTOS.</span></h1><p>Ponemos banda sonora a tus recuerdos. Diseñamos la ambientación, el sonido y la música para que cada celebración tenga su propio estilo.</p><div class="actions"><a class="btn" href="#servicios">Descubre nuestros servicios</a><a class="btn ghost" href="https://wa.me/34691705773?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20AKORA%20EVENTOS" target="_blank" rel="noopener">Hablar por WhatsApp</a></div></div></section>
+
+<section class="section alt" id="fechas-disponibles">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Planifica tu celebración</div>
+      <h2>FECHAS <span>DISPONIBLES.</span></h2>
+      <p class="lead">Elige el día que tienes en mente y consúltanos. Atendemos bodas, ceremonias, tardeos, Hogueras, Moros y Cristianos y todo tipo de eventos en Alicante y provincia.</p>
+    </div>
+    <div class="availability-layout">
+      <div class="availability-calendar">
+        <div class="availability-calendar-head">
+          <button type="button" class="calendar-nav" id="akora-prev" aria-label="Mes anterior">‹</button>
+          <h3 id="akora-month" aria-live="polite">Enero 2027</h3>
+          <button type="button" class="calendar-nav" id="akora-next" aria-label="Mes siguiente">›</button>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+        </div>
+        <div class="calendar-days" id="akora-days" aria-label="Selecciona una fecha"></div>
+        <div class="calendar-legend"><span><i></i> Fecha para consultar</span><span class="calendar-limit">Máximo 3 eventos al día</span></div>
+      </div>
+      <aside class="availability-info">
+        <span class="availability-kicker">TU FECHA, TU EVENTO</span>
+        <h3 id="akora-selected-title">¿Qué día tienes pensado?</h3>
+        <p id="akora-selected-copy">Selecciona una fecha en el calendario y pregúntanos por su disponibilidad. Te confirmaremos personalmente si podemos atenderte.</p>
+        <a class="btn availability-cta" id="akora-whatsapp" href="https://wa.me/34691705773?text=Hola%20AKORA%20EVENTOS%2C%20quiero%20consultar%20una%20fecha." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        <p class="availability-note">Trabajamos con un máximo de 3 eventos por día, de cualquier tipo. La disponibilidad se confirma directamente con AKORA EVENTOS.</p>
+      </aside>
+    </div>
+  </div>
+</section>
 <section class="section" id="servicios"><div class="wrap"><div class="section-head"><div class="eyebrow">Lo hacemos realidad</div><h2>UN EVENTO.<br><span>MIL EMOCIONES.</span></h2><p class="lead">Soluciones audiovisuales y entretenimiento para bodas, fiestas y celebraciones en Alicante y provincia.</p></div><div class="grid">
 <article class="service"><div class="num">01 / BODAS</div><h3>Tu boda completa</h3><p>Cuidamos cada momento: ceremonia, cóctel, banquete y fiesta.</p></article>
 <article class="service service-media"><div class="num">02 / MÚSICA</div><h3>DJ y animación</h3><p>Sesiones musicales adaptadas a vuestro estilo y a cada instante de la celebración.</p><div class="service-media-actions"><a class="service-media-link" href="/assets/IMG_20260501_174215.jpg" target="_blank" rel="noopener">Ver fotografía</a><a class="service-media-link" href="https://youtu.be/nEcGeeSdU8I?is=ZjkrkjgVWXcO_WVy" target="_blank" rel="noopener">Ver vídeo</a><a class="service-media-link" href="https://vm.tiktok.com/YNc791yuQ/" target="_blank" rel="noopener noreferrer">Ver vídeo TikTok</a></div></article>
@@ -379,5 +440,52 @@ a,button{-webkit-tap-highlight-color:transparent}
 <section class="section" id="contacto"><div class="wrap"><div class="section-head"><div class="eyebrow">Estamos aquí para ayudarte</div><h2>CUÉNTANOS <span>TU IDEA.</span></h2><p class="lead">Cuéntanos qué estás organizando y prepararemos una propuesta a medida.</p></div><div class="contact"><div class="contact-card"><h3>AKORA EVENTOS</h3><p>Bodas · DJ · Sonido · Iluminación · Fotomatón 360 y más.</p><p><strong>Alicante y provincia</strong></p><a class="phone" href="tel:+34691705773">691 705 773</a><a class="phone" href="tel:+34657222822">657 222 822</a><a class="phone" href="mailto:info@akoraeventos.es">info@akoraeventos.es</a><a class="btn" href="https://wa.me/34691705773?text=Hola%20AKORA%20EVENTOS" target="_blank" rel="noopener">Enviar WhatsApp</a></div><div class="contact-card"><h3>Presupuesto sin compromiso</h3><p>Pulsa para escribirnos directamente por WhatsApp. Te ayudaremos a encontrar la mejor opción para tu celebración.</p><a class="btn" href="https://wa.me/34691705773?text=Hola%20AKORA%20EVENTOS.%20Me%20gustar%C3%ADa%20solicitar%20un%20presupuesto." target="_blank" rel="noopener">Solicitar presupuesto</a><p class="note">Atención personalizada para cada celebración.</p></div></div></div></section>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> AKORA EVENTOS · Alicante y provincia</span><span>Creamos momentos. Ponemos banda sonora a tus recuerdos.</span></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+/* Calendario interactivo de consulta; la disponibilidad se confirma con AKORA */
+(function(){
+  const daysNode=document.getElementById('akora-days');
+  const monthNode=document.getElementById('akora-month');
+  const prev=document.getElementById('akora-prev');
+  const next=document.getElementById('akora-next');
+  const title=document.getElementById('akora-selected-title');
+  const copy=document.getElementById('akora-selected-copy');
+  const whatsapp=document.getElementById('akora-whatsapp');
+  if(!daysNode||!monthNode||!prev||!next||!title||!copy||!whatsapp)return;
+  const monthNames=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const now=new Date();
+  let view=new Date(now.getFullYear(),now.getMonth(),1);
+  let selected=null;
+  function makeDateText(y,m,d){return String(d).padStart(2,'0')+'/'+String(m+1).padStart(2,'0')+'/'+y}
+  function selectDate(y,m,d,button){
+    selected={y,m,d};
+    daysNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+    if(button)button.setAttribute('aria-pressed','true');
+    const dateText=makeDateText(y,m,d);
+    title.textContent='Fecha seleccionada: '+dateText;
+    copy.textContent='Perfecto. Cuéntanos qué tipo de celebración estás organizando y comprobaremos personalmente si queda alguno de nuestros 3 servicios disponibles ese día.';
+    whatsapp.href='https://wa.me/34691705773?text='+encodeURIComponent('Hola AKORA EVENTOS, quiero consultar disponibilidad para el '+dateText+'. El tipo de evento es: ');
+  }
+  function render(){
+    monthNode.textContent=monthNames[view.getMonth()]+' '+view.getFullYear();
+    daysNode.innerHTML='';
+    const first=(new Date(view.getFullYear(),view.getMonth(),1).getDay()+6)%7;
+    const total=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    for(let i=0;i<first;i++){const blank=document.createElement('span');blank.className='calendar-empty';blank.setAttribute('aria-hidden','true');daysNode.appendChild(blank)}
+    for(let d=1;d<=total;d++){
+      const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Consultar '+d+' de '+monthNames[view.getMonth()]+' de '+view.getFullYear());b.setAttribute('aria-pressed',selected&&selected.y===view.getFullYear()&&selected.m===view.getMonth()&&selected.d===d?'true':'false');
+      const strong=document.createElement('strong');strong.textContent=d;
+      const small=document.createElement('small');small.textContent='CONSULTAR';
+      b.append(strong,small);
+      b.addEventListener('click',()=>selectDate(view.getFullYear(),view.getMonth(),d,b));
+      daysNode.appendChild(b);
+    }
+    prev.disabled=view.getFullYear()===now.getFullYear()&&view.getMonth()===now.getMonth();
+    prev.style.opacity=prev.disabled?'.35':'1';
+  }
+  prev.addEventListener('click',()=>{if(!prev.disabled){view=new Date(view.getFullYear(),view.getMonth()-1,1);render()}});
+  next.addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()});
+  render();
+})();
+
+document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body></html>
